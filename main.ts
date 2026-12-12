@@ -1,44 +1,10 @@
-// Baccarat Rouge 540: Write the Home Recipe
-// make.fun competition u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670
-// Writes one short DIY recipe recreating the Baccarat Rouge 540 scent at home
-// from its public notes to /output/entry.txt (or ./output/entry.txt
-// when /output is not writable locally). No network, no secrets, no inputs.
-// Original inspired-by blend: saffron and jasmine on top, amberwood and
-// ambergris in the heart, fir balsam, cedar, sugar cane, ambroxan and
-// oakmoss in the base. 61 drops is about 3 ml of concentrate; diluting
-// with 12 ml of perfumer's alcohol makes 15 ml at 20% (eau de parfum).
+import { mkdirSync, writeFileSync } from "node:fs";
 
-import { mkdirSync, writeFileSync, accessSync, constants } from "node:fs";
-import { join } from "node:path";
+const recipe = `Inspired-by original from public notes only, not the commercial formula. Makes 25 ml, 20% EDP.
+Concentrate, 100 drops (about 5 ml): Iso E Super 26 (amberwood), Ambroxan 10% 18 (ambergris), Hedione 14 (jasmine lift), cedarwood Atlas 10, jasmine sambac absolute 10% 8, ethyl maltol 10% 8 (sugar cane), Safraleine 6 (saffron), fir balsam absolute 6, Amber Xtreme 2, Evernyl 2 (oakmoss substitute). Total 100 drops.
+In a 30 ml bottle blend base first: Iso E Super, Ambroxan, cedar, fir balsam, Evernyl, ethyl maltol; then Hedione, jasmine; Safraleine, Amber Xtreme last. Shake 30 seconds, rest 48 hours. Add 20 ml perfumer's alcohol (190-proof): 5/(5+20)=20%. Macerate 14 days cool/dark, shake daily 7 days; test days 7 and 14, wait to day 21 if saffron bites.
+Apply 2-3 sprays to neck/wrists; do not rub. Store capped, away from heat/light; use within 12 months. Settled check: at 30 minutes, saffron-jasmine over warm amber wood, not candy alone; if only sweet, more time, not more sprays.`;
 
-const ENTRY = `BR540 at Home — 15 ml EDP
-
-Concentrate (3 ml, 20 ml amber bottle): saffron 1% tincture, 8 drops; jasmine sambac absolute, 10 drops; amberwood 10% dilution, 12 drops; ambergris tincture 3%, 6 drops; fir balsam absolute, 6 drops; cedarwood Virginia, 6 drops; sugar cane absolute, 3 drops; ambroxan 10% dilution, 8 drops; oakmoss absolute 10% dilution, 2 drops.
-
-Order: base first (cedar, balsam, ambroxan, oakmoss), then heart (amberwood, ambergris), then top (saffron, jasmine) last. Swirl 30 seconds.
-
-Macerate 21 days in a dark cupboard, shaking daily. Dilute with 12 ml perfumer's alcohol for a 20% EDP, rest 48 hours.
-
-Wear: 2 sprays, one on each wrist, never rub. Store upright, cool and dark. It is ready when the sharp alcohol smell is gone and the scent stays sweet-ambery from first spray to drydown. One extra drop of ambroxan turns it metallic — measure twice.`;
-
-// The sealed gate: /output/entry.txt must be UTF-8 text of 1 to 1000
-// characters, not only white space. Enforce it here and fail loudly.
-const chars = [...ENTRY].length;
-if (chars < 1 || chars > 1000) {
-  throw new Error(
-    `entry length ${chars} characters is outside the 1-1000 gate range`,
-  );
-}
-if (ENTRY.trim().length === 0) {
-  throw new Error("entry is only white space");
-}
-
-let outDir = "/output";
-try {
-  accessSync(outDir, constants.W_OK);
-} catch {
-  outDir = join(process.cwd(), "output");
-}
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
-console.log(`wrote ${chars} characters to ${join(outDir, "entry.txt")}`);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", recipe, "utf8");
+console.log(recipe.length);
