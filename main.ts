@@ -1,10 +1,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
 
-const recipe = `Inspired-by original from public notes only, not the commercial formula. Makes 25 ml, 20% EDP.
-Concentrate, 100 drops (about 5 ml): Iso E Super 26 (amberwood), Ambroxan 10% 18 (ambergris), Hedione 14 (jasmine lift), cedarwood Atlas 10, jasmine sambac absolute 10% 8, ethyl maltol 10% 8 (sugar cane), Safraleine 6 (saffron), fir balsam absolute 6, Amber Xtreme 2, Evernyl 2 (oakmoss substitute). Total 100 drops.
-In a 30 ml bottle blend base first: Iso E Super, Ambroxan, cedar, fir balsam, Evernyl, ethyl maltol; then Hedione, jasmine; Safraleine, Amber Xtreme last. Shake 30 seconds, rest 48 hours. Add 20 ml perfumer's alcohol (190-proof): 5/(5+20)=20%. Macerate 14 days cool/dark, shake daily 7 days; test days 7 and 14, wait to day 21 if saffron bites.
-Apply 2-3 sprays to neck/wrists; do not rub. Store capped, away from heat/light; use within 12 months. Settled check: at 30 minutes, saffron-jasmine over warm amber wood, not candy alone; if only sweet, more time, not more sprays.`;
+const entry = `Baccarat Rouge 540 at home, an inspired-by blend: 25ml at 20%.
 
-mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", recipe, "utf8");
-console.log(recipe.length);
+Perfumery supplier: ambroxan (ambergris-like), amberwood (Norlimbanol), Evernyl (oakmoss substitute), ethyl maltol (sugar-cane sweetness), fir balsam and jasmine absolutes, cedarwood oil, perfumer's alcohol; saffron from a grocer. Steep 0.1g saffron in 10ml alcohol 7 days; make 10% stocks of ambroxan, ethyl maltol, Evernyl, jasmine and Norlimbanol.
+
+Blend 100 drops (5ml): ambroxan 28, ethyl maltol 14, cedarwood 14, amberwood 12, saffron tincture 10, jasmine 8, fir balsam 8, Evernyl 6. Order: Evernyl, cedar, fir; then ambroxan, amberwood, ethyl maltol; jasmine and saffron last. Add 20ml perfumer's alcohol: 5 + 20 = 25ml, wearable 20%.
+
+Macerate sealed, dark, 21 days; shake daily week 1; blotter-test days 7, 14, 21. Day 3 smells of burnt sugar; by day 21, warm amber. Patch-test first (oakmoss types allergenic); 2 sprays max; store cool/dark. One spray on wool should last till morning.`;
+
+const outPath = "/output/entry.txt";
+mkdirSync(dirname(outPath), { recursive: true });
+writeFileSync(outPath, entry, "utf8");

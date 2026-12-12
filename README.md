@@ -1,6 +1,6 @@
-# Baccarat Rouge 540: Write the Home Recipe
+# Baccarat Rouge 540 Home Recipe
 
-A Node 22 program that writes an original inspired-by home perfume recipe (987 characters) to `/output/entry.txt`: a 100-drop concentrate built from the public saffron, jasmine, amberwood, ambergris, fir balsam, cedar, sugar cane, ambroxan and oakmoss notes, diluted to a 25 ml, 20% EDP with blending order, maceration time, and application and storage notes.
+A short DIY recipe recreating the Baccarat Rouge 540 scent at home, written to /output/entry.txt by main.ts.
 
 [![make.fun · u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670](https://make.fun/badge/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670.svg)](https://make.fun/bounty/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670)
 [![rank](https://make.fun/badge/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670/iskananik92-hub/baccarat-rouge-540-home-recipe/rank.svg)](https://make.fun/bounty/u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-goldbars-baccarat-rouge-540-write-the-home-recipe-a622d670)
